@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PixelReplay PRO MAX — Pixel Art Creation Studio</title>
+  <meta name="description" content="A professional 16x16 pixel art creation studio with time-lapse replay, symmetry tools, and instant export." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0d14'/%3E%3Crect x='6' y='6' width='6' height='6' rx='1' fill='%238b5cf6'/%3E%3Crect x='13' y='6' width='6' height='6' rx='1' fill='%2322d3ee'/%3E%3Crect x='20' y='6' width='6' height='6' rx='1' fill='%23a78bfa'/%3E%3Crect x='6' y='13' width='6' height='6' rx='1' fill='%2322d3ee'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1' fill='%23f4f4f8'/%3E%3Crect x='20' y='13' width='6' height='6' rx='1' fill='%238b5cf6'/%3E%3Crect x='6' y='20' width='6' height='6' rx='1' fill='%236d28d9'/%3E%3Crect x='13' y='20' width='6' height='6' rx='1' fill='%238b5cf6'/%3E%3Crect x='20' y='20' width='6' height='6' rx='1' fill='%2322d3ee'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Inline crisp SVG icon library (zero external dependencies, zero emojis) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+    <defs>
+      <symbol id="icon-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+        <path d="m15 5 4 4"/>
+      </symbol>
+      <symbol id="icon-eraser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/>
+        <path d="M22 21H7"/>
+        <path d="m5 11 9 9"/>
+      </symbol>
+      <symbol id="icon-bucket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"/>
+        <path d="m5 2 5 5"/>
+        <path d="M2 13h15"/>
+        <path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z"/>
+      </symbol>
+      <symbol id="icon-eyedropper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m2 22 1-1h3l9-9"/>
+        <path d="M3 21v-3l9-9"/>
+        <path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/>
+      </symbol>
+      <symbol id="icon-mirror" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v18"/>
+        <path d="m8 7-5 5 5 5V7Z"/>
+        <path d="m16 7 5 5-5 5V7Z"/>
+      </symbol>
+      <symbol id="icon-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <path d="M3 9h18"/>
+        <path d="M3 15h18"/>
+        <path d="M9 3v18"/>
+        <path d="M15 3v18"/>
+      </symbol>
+      <symbol id="icon-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="m21 21-4.3-4.3"/>
+        <path d="M11 8v6"/>
+        <path d="M8 11h6"/>
+      </symbol>
+      <symbol id="icon-zoom-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="m21 21-4.3-4.3"/>
+        <path d="M8 11h6"/>
+      </symbol>
+      <symbol id="icon-fit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+        <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+        <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+        <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+        <rect x="7" y="7" width="10" height="10" rx="1"/>
+      </symbol>
+      <symbol id="icon-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 7v6h6"/>
+        <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>
+      </symbol>
+      <symbol id="icon-redo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 7v6h-6"/>
+        <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/>
+      </symbol>
+      <symbol id="icon-export" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="17 8 12 3 7 8"/>
+        <line x1="12" x2="12" y1="3" y2="15"/>
+      </symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+        <path d="M6.5 4.8c0-1 1.1-1.6 2-1.1l11.2 7.2c.8.5.8 1.7 0 2.2L8.5 20.3c-.9.6-2-.1-2-1.1V4.8Z"/>
+      </symbol>
+      <symbol id="icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+        <rect x="6" y="4" width="4.5" height="16" rx="1.2"/>
+        <rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/>
+      </symbol>
+      <symbol id="icon-stop" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+        <rect x="5.5" y="5.5" width="13" height="13" rx="2"/>
+      </symbol>
+      <symbol id="icon-step-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 20 9 12l10-8v16Z" fill="currentColor" stroke="none"/>
+        <path d="M5 19V5"/>
+      </symbol>
+      <symbol id="icon-step-forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m5 4 10 8-10 8V4Z" fill="currentColor" stroke="none"/>
+        <path d="M19 5v14"/>
+      </symbol>
+      <symbol id="icon-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m17 2 4 4-4 4"/>
+        <path d="M3 11v-1a4 4 0 0 1 4-4h14"/>
+        <path d="m7 22-4-4 4-4"/>
+        <path d="M21 13v1a4 4 0 0 1-4 4H3"/>
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 6h18"/>
+        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+      </symbol>
+      <symbol id="icon-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+        <polyline points="2 17 12 22 22 17"/>
+        <polyline points="2 12 12 17 22 12"/>
+      </symbol>
+      <symbol id="icon-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 6 6 18"/>
+        <path d="m6 6 12 12"/>
+      </symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" x2="12" y1="15" y2="3"/>
+      </symbol>
+      <symbol id="icon-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="17 8 12 3 7 8"/>
+        <line x1="12" x2="12" y1="3" y2="15"/>
+      </symbol>
+      <symbol id="icon-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="4" x2="4" y1="21" y2="14"/>
+        <line x1="4" x2="4" y1="10" y2="3"/>
+        <line x1="12" x2="12" y1="21" y2="12"/>
+        <line x1="12" x2="12" y1="8" y2="3"/>
+        <line x1="20" x2="20" y1="21" y2="16"/>
+        <line x1="20" x2="20" y1="12" y2="3"/>
+        <line x1="2" x2="6" y1="14" y2="14"/>
+        <line x1="10" x2="14" y1="8" y2="8"/>
+        <line x1="18" x2="22" y1="16" y2="16"/>
+      </symbol>
+      <symbol id="icon-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="18" height="18" x="3" y="3" rx="2"/>
+        <path d="M7 3v18"/>
+        <path d="M3 7.5h4"/>
+        <path d="M3 12h18"/>
+        <path d="M3 16.5h4"/>
+        <path d="M17 3v18"/>
+        <path d="M17 7.5h4"/>
+        <path d="M17 16.5h4"/>
+      </symbol>
+      <symbol id="icon-keyboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="20" height="16" x="2" y="4" rx="2"/>
+        <path d="M6 8h.01"/>
+        <path d="M10 8h.01"/>
+        <path d="M14 8h.01"/>
+        <path d="M18 8h.01"/>
+        <path d="M8 12h.01"/>
+        <path d="M12 12h.01"/>
+        <path d="M16 12h.01"/>
+        <path d="M7 16h10"/>
+      </symbol>
+      <symbol id="icon-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="13.5" cy="6.5" r=".75" fill="currentColor"/>
+        <circle cx="17.5" cy="10.5" r=".75" fill="currentColor"/>
+        <circle cx="8.5" cy="7.5" r=".75" fill="currentColor"/>
+        <circle cx="6.5" cy="12.5" r=".75" fill="currentColor"/>
+        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M12 5v14"/>
+        <path d="M5 12h14"/>
+      </symbol>
+      <symbol id="icon-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9"/>
+        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+      </symbol>
+      <symbol id="icon-file-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+        <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+        <path d="M9 15h6"/>
+        <path d="M12 18v-6"/>
+      </symbol>
+      <symbol id="icon-panel-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="18" height="18" x="3" y="3" rx="2"/>
+        <path d="M15 3v18"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="app" class="studio-shell">
+    <!-- ==================== TOP NAVIGATION ==================== -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <div class="brand" aria-label="PixelReplay PRO MAX">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">PixelReplay</span>
+            <span class="brand-badge">PRO MAX</span>
+          </div>
+        </div>
+
+        <div class="topbar-divider" aria-hidden="true"></div>
+
+        <div class="project-meta">
+          <div class="project-name-wrap">
+            <input
+              id="project-name-input"
+              class="project-name-input"
+              type="text"
+              maxlength="42"
+              value="Cyber Gem Relic"
+              aria-label="Project name"
+              spellcheck="false"
+            />
+            <svg class="icon icon-xs edit-hint" aria-hidden="true"><use href="#icon-edit"/></svg>
+          </div>
+          <div id="save-status" class="save-status is-saved" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="save-status-text">Saved locally</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="action-cluster" role="group" aria-label="History controls">
+          <button id="btn-undo" class="icon-btn" type="button" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>
+            <svg class="icon"><use href="#icon-undo"/></svg>
+          </button>
+          <button id="btn-redo" class="icon-btn" type="button" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>
+            <svg class="icon"><use href="#icon-redo"/></svg>
+          </button>
+        </div>
+
+        <div class="topbar-divider compact-hide" aria-hidden="true"></div>
+
+        <button id="btn-templates" class="ghost-btn compact-hide" type="button" title="New project or load starter sprite">
+          <svg class="icon icon-sm"><use href="#icon-file-plus"/></svg>
+          <span>Templates</span>
+        </button>
+
+        <button id="btn-clear" class="ghost-btn ghost-danger compact-hide" type="button" title="Clear canvas">
+          <svg class="icon icon-sm"><use href="#icon-trash"/></svg>
+          <span>Clear</span>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btn-shortcuts" class="icon-btn compact-hide" type="button" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">
+          <svg class="icon"><use href="#icon-keyboard"/></svg>
+        </button>
+        <button id="btn-settings" class="icon-btn" type="button" title="Studio settings" aria-label="Settings">
+          <svg class="icon"><use href="#icon-settings"/></svg>
+        </button>
+        <button id="btn-export" class="primary-btn" type="button" title="Export artwork (Ctrl+E)">
+          <svg class="icon icon-sm"><use href="#icon-export"/></svg>
+          <span>Export</span>
+        </button>
+        <button id="btn-toggle-inspector" class="icon-btn mobile-only" type="button" title="Toggle Inspector Panel" aria-label="Toggle Inspector Panel">
+          <svg class="icon"><use href="#icon-palette"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN STUDIO BODY ==================== -->
+    <div class="studio-body">
+      <!-- LEFT TOOLBAR -->
+      <aside class="toolbar-left" aria-label="Drawing tools">
+        <div class="tool-group" role="toolbar" aria-label="Primary tools" aria-orientation="vertical">
+          <button class="tool-btn is-active" type="button" data-tool="pencil" title="Pencil (P / B)" aria-label="Pencil" aria-pressed="true">
+            <svg class="icon"><use href="#icon-pencil"/></svg>
+            <span class="tool-key">P</span>
+          </button>
+          <button class="tool-btn" type="button" data-tool="eraser" title="Eraser (E)" aria-label="Eraser" aria-pressed="false">
+            <svg class="icon"><use href="#icon-eraser"/></svg>
+            <span class="tool-key">E</span>
+          </button>
+          <button class="tool-btn" type="button" data-tool="bucket" title="Paint Bucket / Fill (G)" aria-label="Paint Bucket" aria-pressed="false">
+            <svg class="icon"><use href="#icon-bucket"/></svg>
+            <span class="tool-key">G</span>
+          </button>
+          <button class="tool-btn" type="button" data-tool="eyedropper" title="Eyedropper (I or Alt+Click)" aria-label="Eyedropper" aria-pressed="false">
+            <svg class="icon"><use href="#icon-eyedropper"/></svg>
+            <span class="tool-key">I</span>
+          </button>
+        </div>
+
+        <div class="toolbar-sep" aria-hidden="true"></div>
+
+        <div class="tool-group" role="group" aria-label="View and symmetry helpers">
+          <div class="mirror-control">
+            <button id="btn-mirror" class="tool-btn" type="button" title="Mirror Mode — Click to toggle / cycle X, Y, XY (M)" aria-label="Mirror Mode" aria-pressed="false">
+              <svg class="icon"><use href="#icon-mirror"/></svg>
+              <span id="mirror-badge" class="tool-badge">OFF</span>
+            </button>
+          </div>
+          <button id="btn-grid-toggle" class="tool-btn is-active" type="button" title="Toggle Pixel Grid (H)" aria-label="Toggle Grid" aria-pressed="true">
+            <svg class="icon"><use href="#icon-grid"/></svg>
+            <span class="tool-key">H</span>
+          </button>
+        </div>
+
+        <div class="toolbar-sep" aria-hidden="true"></div>
+
+        <div class="tool-group zoom-group" role="group" aria-label="Zoom controls">
+          <button id="btn-zoom-in" class="tool-btn" type="button" title="Zoom In (+)" aria-label="Zoom In">
+            <svg class="icon"><use href="#icon-zoom-in"/></svg>
+          </button>
+          <button id="btn-zoom-reset" class="zoom-readout" type="button" title="Reset Zoom to Fit (0)" aria-label="Reset zoom">100%</button>
+          <button id="btn-zoom-out" class="tool-btn" type="button" title="Zoom Out (-)" aria-label="Zoom Out">
+            <svg class="icon"><use href="#icon-zoom-out"/></svg>
+          </button>
+          <button id="btn-zoom-fit" class="tool-btn" type="button" title="Fit Canvas (0)" aria-label="Fit Canvas">
+            <svg class="icon"><use href="#icon-fit"/></svg>
+          </button>
+        </div>
+
+        <!-- Active color preview chip at bottom of left toolbar -->
+        <div class="toolbar-spacer"></div>
+        <div class="active-color-dock" title="Active Color">
+          <button id="btn-quick-color" class="active-color-swatch" type="button" aria-label="Pick active color">
+            <span id="toolbar-color-fill" class="swatch-fill"></span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- CENTER WORKSPACE -->
+      <main class="workspace-center" aria-label="Drawing workspace">
+        <div class="canvas-topbar">
+          <div class="canvas-pill">
+            <span class="pill-dot cyan" aria-hidden="true"></span>
+            <span id="coord-readout" class="mono">X: — &nbsp;Y: —</span>
+          </div>
+          <div id="replay-banner" class="replay-banner" hidden>
+            <span class="replay-pulse" aria-hidden="true"></span>
+            <span class="replay-banner-tag">REPLAY</span>
+            <span id="replay-stage-label" class="replay-stage-label mono">Ready</span>
+            <button id="btn-exit-replay" class="replay-exit-btn" type="button">Return to Edit</button>
+          </div>
+          <div class="canvas-pills-right">
+            <div id="mirror-indicator" class="canvas-pill is-hidden">
+              <span class="pill-dot purple" aria-hidden="true"></span>
+              <span id="mirror-indicator-text">MIRROR X</span>
+            </div>
+            <div class="canvas-pill">
+              <span class="mono">16×16</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="viewport" class="canvas-viewport">
+          <div id="canvas-ambient" class="canvas-ambient" aria-hidden="true"></div>
+          <div id="board-frame" class="board-frame">
+            <div class="board-ruler board-ruler-top" aria-hidden="true">
+              <span>1</span><span>4</span><span>8</span><span>12</span><span>16</span>
+            </div>
+            <div class="board-ruler board-ruler-left" aria-hidden="true">
+              <span>1</span><span>4</span><span>8</span><span>12</span><span>16</span>
+            </div>
+
+            <div id="board-stage" class="board-stage">
+              <!-- Checkerboard transparency background -->
+              <div class="checkerboard-bg" aria-hidden="true"></div>
+
+              <!-- 16x16 REAL DOM GRID: strictly 256 .pixel-cell children -->
+              <div
+                id="pixel-grid"
+                class="pixel-grid show-grid"
+                role="grid"
+                aria-label="16 by 16 pixel art canvas"
+              ></div>
+
+              <!-- Non-interactive sibling overlay for mirror axes, hover reticle, replay glow -->
+              <div id="board-overlay" class="board-overlay" aria-hidden="true">
+                <div id="mirror-axis-x" class="mirror-axis mirror-axis-x"></div>
+                <div id="mirror-axis-y" class="mirror-axis mirror-axis-y"></div>
+                <div id="hover-reticle" class="hover-reticle"></div>
+                <div id="hover-reticle-mx" class="hover-reticle mirror-reticle"></div>
+                <div id="hover-reticle-my" class="hover-reticle mirror-reticle"></div>
+                <div id="hover-reticle-mxy" class="hover-reticle mirror-reticle"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- RIGHT INSPECTOR PANEL -->
+      <aside id="inspector-right" class="inspector-right" aria-label="Color and artwork inspector">
+        <div class="inspector-mobile-header">
+          <span class="panel-heading">Inspector</span>
+          <button id="btn-close-inspector" class="icon-btn" type="button" aria-label="Close inspector">
+            <svg class="icon icon-sm"><use href="#icon-x"/></svg>
+          </button>
+        </div>
+
+        <!-- COLOR STUDIO -->
+        <section class="panel-section">
+          <div class="section-header">
+            <h2 class="panel-heading">Color Studio</h2>
+            <span id="active-hex-label" class="hex-readout mono">#22D3EE</span>
+          </div>
+
+          <div class="color-picker-row">
+            <label class="color-well" title="Open custom color picker">
+              <input id="custom-color-input" type="color" value="#22d3ee" aria-label="Custom color picker" />
+              <span id="custom-color-preview" class="color-well-preview"></span>
+            </label>
+            <div class="hex-input-group">
+              <span class="hex-prefix mono">#</span>
+              <input
+                id="hex-text-input"
+                class="hex-text-input mono"
+                type="text"
+                maxlength="6"
+                value="22D3EE"
+                aria-label="Hex color value"
+                spellcheck="false"
+              />
+              <button id="btn-add-swatch" class="mini-icon-btn" type="button" title="Save color to custom palette" aria-label="Add color to palette">
+                <svg class="icon icon-xs"><use href="#icon-plus"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="palette-toolbar">
+            <select id="palette-select" class="studio-select" aria-label="Choose color palette">
+              <option value="studio">Studio Neon</option>
+              <option value="cyber">Cyber Pastel</option>
+              <option value="retro">Retro Pico</option>
+              <option value="mono">Obsidian Mono</option>
+            </select>
+          </div>
+
+          <div id="palette-grid" class="swatch-grid" role="group" aria-label="Color palette swatches"></div>
+        </section>
+
+        <!-- RECENT COLORS -->
+        <section class="panel-section">
+          <div class="section-header">
+            <h2 class="panel-heading">Recent Colors</h2>
+            <span id="recent-count" class="section-meta mono">0 / 12</span>
+          </div>
+          <div id="recent-colors-grid" class="swatch-grid swatch-grid-recent" role="group" aria-label="Recent colors"></div>
+        </section>
+
+        <!-- SELECTED TOOL INFO -->
+        <section class="panel-section">
+          <div class="section-header">
+            <h2 class="panel-heading">Active Tool</h2>
+            <span id="tool-shortcut-chip" class="keycap mono">P</span>
+          </div>
+          <div class="tool-info-card">
+            <div class="tool-info-icon">
+              <svg id="tool-info-svg" class="icon"><use href="#icon-pencil"/></svg>
+            </div>
+            <div class="tool-info-body">
+              <div id="tool-info-name" class="tool-info-name">Pencil</div>
+              <div id="tool-info-desc" class="tool-info-desc">Precision pixel placement with smooth drag interpolation.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ARTWORK DIMENSIONS & LIVE STATS -->
+        <section class="panel-section panel-section-last">
+          <div class="section-header">
+            <h2 class="panel-heading">Artwork Stats</h2>
+            <span class="badge-live mono">LIVE</span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <span class="stat-label">Dimensions</span>
+              <span class="stat-value mono">16 × 16</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Total Cells</span>
+              <span class="stat-value mono">256</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Filled Pixels</span>
+              <span id="stat-filled" class="stat-value mono accent-cyan">0</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Coverage</span>
+              <span id="stat-coverage" class="stat-value mono">0%</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Colors Used</span>
+              <span id="stat-colors" class="stat-value mono accent-purple">0</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Strokes</span>
+              <span id="stat-strokes" class="stat-value mono">0</span>
+            </div>
+          </div>
+
+          <div class="coverage-bar-track" aria-hidden="true">
+            <div id="coverage-bar-fill" class="coverage-bar-fill"></div>
+          </div>
+
+          <div class="mini-preview-row">
+            <div class="mini-preview-box">
+              <div id="mini-preview-grid" class="mini-preview-grid" aria-label="1:1 artwork preview"></div>
+            </div>
+            <div class="mini-preview-meta">
+              <span class="mini-preview-title">Live Thumbnail</span>
+              <span id="stat-history" class="mini-preview-sub mono">Undo 0 · Redo 0</span>
+              <span id="stat-symmetry" class="mini-preview-sub mono">Symmetry: Off</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- ==================== BOTTOM TIME-LAPSE REPLAY DOCK ==================== -->
+    <footer class="replay-dock" role="region" aria-label="Time-Lapse Replay">
+      <div class="replay-left">
+        <div class="replay-label">
+          <svg class="icon icon-sm accent-cyan"><use href="#icon-film"/></svg>
+          <span class="replay-title">Time-Lapse Replay</span>
+        </div>
+
+        <div class="replay-controls" role="group" aria-label="Replay playback controls">
+          <button id="btn-replay-reset" class="transport-btn" type="button" title="Stop &amp; reset replay" aria-label="Stop replay">
+            <svg class="icon icon-xs"><use href="#icon-stop"/></svg>
+          </button>
+          <button id="btn-replay-prev" class="transport-btn" type="button" title="Step back one stroke" aria-label="Previous step">
+            <svg class="icon icon-xs"><use href="#icon-step-back"/></svg>
+          </button>
+          <button id="btn-replay-play" class="transport-btn transport-play" type="button" title="Play / Pause Time-Lapse (Space)" aria-label="Play replay">
+            <svg id="replay-play-icon" class="icon icon-sm"><use href="#icon-play"/></svg>
+          </button>
+          <button id="btn-replay-next" class="transport-btn" type="button" title="Step forward one stroke" aria-label="Next step">
+            <svg class="icon icon-xs"><use href="#icon-step-forward"/></svg>
+          </button>
+          <button id="btn-replay-loop" class="transport-btn" type="button" title="Toggle Loop Playback" aria-label="Loop replay" aria-pressed="false">
+            <svg class="icon icon-xs"><use href="#icon-repeat"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="replay-timeline-wrap">
+        <div class="timeline-track-shell">
+          <div id="timeline-fill" class="timeline-fill"></div>
+          <input
+            id="replay-scrubber"
+            class="replay-scrubber"
+            type="range"
+            min="0"
+            max="0"
+            value="0"
+            step="1"
+            aria-label="Replay timeline progress"
+          />
+        </div>
+        <div class="timeline-ticks" id="timeline-ticks" aria-hidden="true"></div>
+      </div>
+
+      <div class="replay-right">
+        <div class="replay-progress-readout mono">
+          <span id="replay-step-text">0 / 0</span>
+          <span class="readout-sep">·</span>
+          <span id="replay-percent-text" class="accent-cyan">0%</span>
+        </div>
+
+        <div class="speed-selector" role="group" aria-label="Replay speed">
+          <button class="speed-btn" type="button" data-speed="0.5">0.5×</button>
+          <button class="speed-btn is-active" type="button" data-speed="1">1×</button>
+          <button class="speed-btn" type="button" data-speed="2">2×</button>
+          <button class="speed-btn" type="button" data-speed="4">4×</button>
+          <button class="speed-btn" type="button" data-speed="8">8×</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Mobile backdrop for inspector drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+  <!-- ==================== EXPORT MODAL ==================== -->
+  <div id="modal-export" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="export-modal-title" hidden>
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <svg class="icon icon-sm accent-purple"><use href="#icon-export"/></svg>
+          <h2 id="export-modal-title" class="modal-title">Export Studio Artwork</h2>
+        </div>
+        <button class="icon-btn modal-close" type="button" data-close-modal="modal-export" aria-label="Close export modal">
+          <svg class="icon icon-sm"><use href="#icon-x"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body export-layout">
+        <div class="export-preview-pane">
+          <div class="export-preview-stage" id="export-preview-stage">
+            <div id="export-preview-grid" class="export-preview-grid" aria-label="Export preview"></div>
+          </div>
+          <div class="export-preview-caption mono">
+            <span id="export-dimensions-label">256 × 256 px</span>
+            <span id="export-format-label">PNG</span>
+          </div>
+        </div>
+
+        <div class="export-options-pane">
+          <div class="field-group">
+            <label class="field-label">Format</label>
+            <div class="segmented" role="tablist" aria-label="Export format">
+              <button class="seg-btn is-active" type="button" data-export-format="png">PNG</button>
+              <button class="seg-btn" type="button" data-export-format="svg">SVG</button>
+              <button class="seg-btn" type="button" data-export-format="css">CSS</button>
+              <button class="seg-btn" type="button" data-export-format="json">JSON</button>
+            </div>
+          </div>
+
+          <div class="field-group" id="export-scale-group">
+            <label class="field-label" for="export-scale-select">Output Scale</label>
+            <select id="export-scale-select" class="studio-select">
+              <option value="1">1× — 16 × 16 px (Native)</option>
+              <option value="4">4× — 64 × 64 px</option>
+              <option value="8">8× — 128 × 128 px</option>
+              <option value="16" selected>16× — 256 × 256 px</option>
+              <option value="32">32× — 512 × 512 px</option>
+              <option value="64">64× — 1024 × 1024 px</option>
+            </select>
+          </div>
+
+          <div class="field-group" id="export-bg-group">
+            <label class="field-label">Background</label>
+            <div class="segmented">
+              <button class="seg-btn is-active" type="button" data-export-bg="transparent">Transparent</button>
+              <button class="seg-btn" type="button" data-export-bg="dark">Dark</button>
+              <button class="seg-btn" type="button" data-export-bg="light">Light</button>
+            </div>
+          </div>
+
+          <label class="switch-row" id="export-grid-row">
+            <span>Include crisp pixel grid lines</span>
+            <input id="export-include-grid" type="checkbox" />
+            <span class="switch-ui"></span>
+          </label>
+
+          <div class="export-actions">
+            <button id="btn-export-download" class="primary-btn btn-full" type="button">
+              <svg class="icon icon-sm"><use href="#icon-download"/></svg>
+              <span id="export-download-text">Download PNG</span>
+            </button>
+            <button id="btn-export-copy" class="ghost-btn btn-full" type="button">
+              <svg class="icon icon-sm"><use href="#icon-copy"/></svg>
+              <span>Copy Code / SVG</span>
+            </button>
+          </div>
+
+          <div class="import-divider">
+            <span>Project File</span>
+          </div>
+
+          <label class="ghost-btn btn-full file-import-btn">
+            <svg class="icon icon-sm"><use href="#icon-upload"/></svg>
+            <span>Import JSON Project</span>
+            <input id="import-json-input" type="file" accept="application/json,.json" hidden />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TEMPLATES MODAL ==================== -->
+  <div id="modal-templates" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="templates-modal-title" hidden>
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <svg class="icon icon-sm accent-cyan"><use href="#icon-sparkles"/></svg>
+          <h2 id="templates-modal-title" class="modal-title">New Canvas &amp; Starter Sprites</h2>
+        </div>
+        <button class="icon-btn modal-close" type="button" data-close-modal="modal-templates" aria-label="Close templates modal">
+          <svg class="icon icon-sm"><use href="#icon-x"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Choose a clean canvas or load a crafted 16×16 sprite with a recorded time-lapse replay timeline.</p>
+        <div id="templates-grid" class="templates-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div id="modal-settings" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <svg class="icon icon-sm accent-purple"><use href="#icon-settings"/></svg>
+          <h2 id="settings-modal-title" class="modal-title">Studio Settings</h2>
+        </div>
+        <button class="icon-btn modal-close" type="button" data-close-modal="modal-settings" aria-label="Close settings modal">
+          <svg class="icon icon-sm"><use href="#icon-x"/></svg>
+        </button>
+      </div>
+      <div class="modal-body settings-list">
+        <div class="field-group">
+          <label class="field-label" for="setting-mirror-mode">Mirror Symmetry Mode</label>
+          <select id="setting-mirror-mode" class="studio-select">
+            <option value="off">Off</option>
+            <option value="x">Horizontal (Left / Right)</option>
+            <option value="y">Vertical (Top / Bottom)</option>
+            <option value="xy">Quad (4-Way Symmetry)</option>
+          </select>
+        </div>
+
+        <label class="switch-row">
+          <div>
+            <div class="switch-title">Show Coordinates Rulers</div>
+            <div class="switch-sub">Display 1–16 edge markers around the grid</div>
+          </div>
+          <input id="setting-rulers" type="checkbox" checked />
+          <span class="switch-ui"></span>
+        </label>
+
+        <label class="switch-row">
+          <div>
+            <div class="switch-title">Hover Pixel Reticle</div>
+            <div class="switch-sub">Highlight hovered &amp; mirrored target pixels</div>
+          </div>
+          <input id="setting-reticle" type="checkbox" checked />
+          <span class="switch-ui"></span>
+        </label>
+
+        <label class="switch-row">
+          <div>
+            <div class="switch-title">Auto-Switch After Eyedropper</div>
+            <div class="switch-sub">Return to Pencil automatically after picking a color</div>
+          </div>
+          <input id="setting-eyedropper-return" type="checkbox" checked />
+          <span class="switch-ui"></span>
+        </label>
+
+        <label class="switch-row">
+          <div>
+            <div class="switch-title">Show Replay Pixel Glow</div>
+            <div class="switch-sub">Highlight newly drawn pixels during time-lapse playback</div>
+          </div>
+          <input id="setting-replay-glow" type="checkbox" checked />
+          <span class="switch-ui"></span>
+        </label>
+
+        <label class="switch-row">
+          <div>
+            <div class="switch-title">Auto-Save to localStorage</div>
+            <div class="switch-sub">Persist artwork, history, and palette automatically</div>
+          </div>
+          <input id="setting-autosave" type="checkbox" checked />
+          <span class="switch-ui"></span>
+        </label>
+
+        <label class="switch-row">
+          <div>
+            <div class="switch-title">High-Contrast Checkerboard</div>
+            <div class="switch-sub">Brighter transparency backdrop for dark pixel sprites</div>
+          </div>
+          <input id="setting-high-contrast-bg" type="checkbox" />
+          <span class="switch-ui"></span>
+        </label>
+
+        <div class="settings-footer-actions">
+          <button id="btn-reset-storage" class="ghost-btn ghost-danger btn-full" type="button">
+            <svg class="icon icon-sm"><use href="#icon-trash"/></svg>
+            <span>Factory Reset Local Studio Data</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SHORTCUTS MODAL ==================== -->
+  <div id="modal-shortcuts" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shortcuts-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <svg class="icon icon-sm accent-cyan"><use href="#icon-keyboard"/></svg>
+          <h2 id="shortcuts-modal-title" class="modal-title">Keyboard Shortcuts</h2>
+        </div>
+        <button class="icon-btn modal-close" type="button" data-close-modal="modal-shortcuts" aria-label="Close shortcuts modal">
+          <svg class="icon icon-sm"><use href="#icon-x"/></svg>
+        </button>
+      </div>
+      <div class="modal-body shortcuts-grid">
+        <div class="shortcut-row"><span>Pencil tool</span><kbd>P</kbd> / <kbd>B</kbd></div>
+        <div class="shortcut-row"><span>Eraser tool</span><kbd>E</kbd></div>
+        <div class="shortcut-row"><span>Paint Bucket (Fill)</span><kbd>G</kbd></div>
+        <div class="shortcut-row"><span>Eyedropper</span><kbd>I</kbd> or <kbd>Alt+Click</kbd></div>
+        <div class="shortcut-row"><span>Cycle Mirror Mode</span><kbd>M</kbd></div>
+        <div class="shortcut-row"><span>Toggle Grid Lines</span><kbd>H</kbd></div>
+        <div class="shortcut-row"><span>Undo</span><kbd>Ctrl+Z</kbd></div>
+        <div class="shortcut-row"><span>Redo</span><kbd>Ctrl+Y</kbd> / <kbd>Ctrl+Shift+Z</kbd></div>
+        <div class="shortcut-row"><span>Zoom In / Out</span><kbd>+</kbd> / <kbd>-</kbd></div>
+        <div class="shortcut-row"><span>Reset Zoom (Fit)</span><kbd>0</kbd></div>
+        <div class="shortcut-row"><span>Play / Pause Replay</span><kbd>Space</kbd></div>
+        <div class="shortcut-row"><span>Export Studio Artwork</span><kbd>Ctrl+E</kbd></div>
+        <div class="shortcut-row"><span>Quick Palette Swatch</span><kbd>1</kbd> – <kbd>9</kbd></div>
+        <div class="shortcut-row"><span>Shortcuts Help</span><kbd>?</kbd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Clean modular ES6+ architecture (works on both file:// and HTTP) -->
+  <script src="js/state.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/replay.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
